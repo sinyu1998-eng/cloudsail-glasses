@@ -1,7 +1,8 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/translate/index"
+    "pages/translate/index",
+    "pages/agent/index"
   ],
   "permissions": [
     "RECORD_AUDIO"

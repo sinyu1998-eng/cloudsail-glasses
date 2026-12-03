@@ -1,0 +1,12 @@
+backend/.env
+backend/db.json
+# 真实业务数据 / 语音语料：一律不入库（含客户指令、报价、订单）
+backend/*inbox.jsonl
+backend/task-queue.jsonl
+backend/engine/corpus.jsonl
+backend/*.jsonl
+__pycache__/
+*.pyc
+.DS_Store
+xcuserdata/
+*.xcuserstate

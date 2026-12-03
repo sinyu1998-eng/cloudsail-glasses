@@ -59,10 +59,13 @@ export default {
     }
   },
 
-  // 语音唤醒：说“翻译”去翻译页，其他任何指令都直接开始记录
+  // 语音唤醒：说“翻译”进翻译页；说“云帆/编程/写代码”进业务助手页
   onVoiceWakeup(event) {
     const t = (event.keyword || '') + '';
     if (t.indexOf('翻译') >= 0) { window.open('pages/translate/index', '_self'); return; }
+    if (t.indexOf('云帆') >= 0 || t.indexOf('编程') >= 0 || t.indexOf('写代码') >= 0 || t.indexOf('报价') >= 0) {
+      window.open('pages/agent/index', '_self'); return;
+    }
     if (this.data.state === 'idle' || this.data.state === 'done') this.startListen();
   },
 
@@ -238,7 +241,7 @@ export default {
 
     <block wx:if="{{state === 'idle' || state === 'done'}}">
       <text class="go" bindtap="tapStart">▶ 说话</text>
-      <text class="tip">说“拜访华信贸易找王总保温杯两千件”出报价；说“3号线今天1200件”报产能；说“翻译”进翻译</text>
+      <text class="tip">说“拜访华信贸易找王总保温杯两千件”出报价；说“3号线今天1200件”报产能；说“编程”或“云端执行通道”进语音编程</text>
     </block>
   </view>
 </page>
